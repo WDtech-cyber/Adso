@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Productos</title>
+</head>
+<body>
+
+    <h1>Lista de Productos</h1>
+
+    <a href="/crear/">Agregar producto</a>
+
+    <hr>
+
+    {% for p in productos %}
+        <p>
+            {{ p.nombre }} - ${{ p.precio }} - Cantidad: {{ p.cantidad }}
+            
+            <a href="/editar/{{ p.id }}">Editar</a>
+            <a href="/eliminar/{{ p.id }}">Eliminar</a>
+        </p>
+    {% empty %}
+        <p>No hay productos</p>
+    {% endfor %}
+
+</body>
+</html>
